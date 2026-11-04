@@ -251,7 +251,6 @@
 
 <header>
   <div class="header-inner">
-    <img class="door-img" src="img/door.jpg" alt="야호 책 읽자!">
     <p class="eyebrow">✨ Book Club Archive</p>
     <h1>대북클럽</h1>
     <p class="sub">매달 한 번, 스쳐 지나가던 책 소개를 여기에 쌓아둡니다. 내가 읽은 책, 별점, 한 줄 이상의 생각을 남기고 서로의 서재를 구경하세요.</p>
@@ -323,8 +322,8 @@
   <div class="tabs">
     <button class="tab active" data-tab="shelf">📚 책장</button>
     <button class="tab" data-tab="feed">🕒 최신 피드</button>
+    <button class="tab" data-tab="wish">📚 위시리스트</button>
     <button class="tab" data-tab="myshelf">🙋 내 서재</button>
-    <button class="tab" data-tab="wish">📚 책등만 읽은 책</button>
   </div>
 
   <div id="shelfView"></div>
@@ -984,6 +983,7 @@ function renderMyShelf(){
   const maxM = Math.max(1, ...months);
   const bars = months.map((c,i)=>`<div class="mm"><span class="mm-n">${c||''}</span><div class="mm-bar ${c?'on':''}" style="height:${c ? Math.max(8, c/maxM*40) : 4}px"></div><span>${i+1}</span></div>`).join('');
   const summary = `
+    <img class="door-img" src="img/door.jpg" alt="야호 책 읽자!">
     <div class="panel my-year-card">
       <p class="my-year-label">${thisYear}년, ${escapeHtml(myName)}님이 읽은 책</p>
       <p class="my-year-count"><b>${yearCount}</b>권</p>
