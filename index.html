@@ -159,6 +159,8 @@
   .feed-cover{width:56px; height:80px; border-radius:12px; object-fit:cover; background:var(--paper-dark); flex-shrink:0;}
   .feed-body{flex:1; min-width:0;}
   .feed-top{display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap;}
+  .feed-cover.honor-book-link, .feed-title.honor-book-link{cursor:pointer;}
+  .feed-title.honor-book-link:hover{text-decoration:underline;}
   .feed-title{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:16px; margin:0; color:var(--ink);}
   .feed-author{font-size:12.5px; color:var(--ink-soft); margin:2px 0 6px;}
   .feed-reviewer{font-size:12.5px; color:#7C6FD8; font-weight:800;}
@@ -1078,10 +1080,10 @@ function renderFeed(){
     const editing = editingId === e.id;
     return `
       <div class="feed-item">
-        ${e.thumbnail ? `<img class="feed-cover" src="${e.thumbnail}">` : `<div class="feed-cover"></div>`}
+        ${e.thumbnail ? `<img class="feed-cover honor-book-link" data-title="${escapeHtml(e.title)}" data-author="${escapeHtml(e.author||'')}" src="${e.thumbnail}">` : `<div class="feed-cover honor-book-link" data-title="${escapeHtml(e.title)}" data-author="${escapeHtml(e.author||'')}"></div>`}
         <div class="feed-body">
           <div class="feed-top">
-            <p class="feed-title">${escapeHtml(e.title)}</p>
+            <p class="feed-title honor-book-link" data-title="${escapeHtml(e.title)}" data-author="${escapeHtml(e.author||'')}">${escapeHtml(e.title)}</p>
             <span class="feed-date">${dateStr}</span>
           </div>
           <p class="feed-author">${escapeHtml(e.author||'')}</p>
