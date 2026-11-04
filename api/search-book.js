@@ -29,7 +29,9 @@ export default async function handler(req, res) {
       author: (it.authors || []).join(', '),
       publisher: it.publisher || '',
       thumbnail: it.thumbnail || '',
-      isbn: (it.isbn || '').split(' ').pop()
+      isbn: (it.isbn || '').split(' ').pop(),
+      description: it.contents || '',
+      url: it.url || ''
     }));
 
     res.status(200).json({ items });

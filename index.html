@@ -182,6 +182,11 @@
   .edit-form textarea{margin-bottom:10px;}
   .edit-actions{display:flex; gap:8px;}
   .edit-actions button{padding:8px 16px; font-size:13px;}
+  .book-cover-link{display:block; line-height:0; flex-shrink:0;}
+  .book-info{background:#FFF8F4; border-radius:14px; padding:12px 14px; margin:0 0 14px; font-size:13px; line-height:1.65; color:#6B5348;}
+  .book-info-title{font-weight:800; font-size:12px; color:var(--coral-dark); margin:0 0 4px;}
+  .book-info a{color:var(--coral-dark); font-weight:800; text-decoration:none;}
+  .book-info a:hover{text-decoration:underline;}
   .modal-footer{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px 14px; margin-top:18px; padding-top:14px; border-top:1.5px dashed var(--paper-dark); position:sticky; bottom:0; background:#fff;}
   .modal-footer-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start;}
   .modal-footer-actions .review-actions{margin-top:0;}
@@ -1100,6 +1105,42 @@ function renderFeed(){
   }).join('')}</div>`;
 }
 
+const bookInfoCache = new Map();
+function bookKey(title, author){ return title.trim().toLowerCase()+'|'+(author||'').trim().toLowerCase(); }
+function bookFallbackUrl(title, author){ return 'https://search.daum.net/search?q=' + encodeURIComponent((title+' '+(author||'')).trim()+' 책'); }
+function bookInfoInnerHtml(title, author){
+  const info = bookInfoCache.get(bookKey(title, author));
+  if(!info) return `<p class="book-info-title">📖 책 소개</p>불러오는 중...`;
+  const url = info.url && info.url.startsWith('http') ? info.url : bookFallbackUrl(title, author);
+  const body = info.description ? escapeHtml(info.description) + (info.description.length>=100 ? '…' : '') : '등록된 책 소개가 없어요.';
+  return `<p class="book-info-title">📖 책 소개</p>${body} <a href="${escapeHtml(url)}" target="_blank" rel="noopener">자세히 보기 ↗</a>`;
+}
+async function loadBookInfo(title, author){
+  const key = bookKey(title, author);
+  if(bookInfoCache.has(key)) return;
+  let info = { description:'', url:'' };
+  try{
+    const res = await fetch('/api/search-book?q=' + encodeURIComponent(title));
+    if(res.ok){
+      const data = await res.json();
+      const items = data.items || [];
+      const t = title.trim().toLowerCase();
+      const a = (author||'').trim().toLowerCase();
+      const match = items.find(it=>it.title.trim().toLowerCase()===t && a && it.author.toLowerCase().includes(a.split(',')[0].trim()))
+        || items.find(it=>it.title.trim().toLowerCase()===t)
+        || items[0];
+      if(match) info = { description: match.description||'', url: match.url||'' };
+    }
+  }catch(e){ console.error(e); }
+  bookInfoCache.set(key, info);
+  if(currentModalBook && bookKey(currentModalBook.title, currentModalBook.author)===key){
+    const box = $('#bookInfoBox');
+    if(box) box.innerHTML = bookInfoInnerHtml(title, author);
+    const link = $('#bookCoverLink');
+    if(link && info.url && info.url.startsWith('http')) link.href = info.url;
+  }
+}
+
 function openBookModal(title, author){
   const related = entries.filter(e=>e.title.trim().toLowerCase()===title.trim().toLowerCase() && (e.author||'').trim().toLowerCase()===author.trim().toLowerCase());
   if(related.length===0) return;
@@ -1111,7 +1152,7 @@ function openBookModal(title, author){
   const thumb = related[0].thumbnail;
   $('#modalContent').innerHTML = `
     <div class="modal-head">
-      ${thumb ? `<img src="${thumb}">` : `<div style="width:70px;height:100px;background:var(--paper-dark);border-radius:6px;"></div>`}
+      <a class="book-cover-link" id="bookCoverLink" href="${escapeHtml((bookInfoCache.get(bookKey(title,author))||{}).url || bookFallbackUrl(title, author))}" target="_blank" rel="noopener" title="책 소개 보기">${thumb ? `<img src="${thumb}">` : `<div style="width:70px;height:100px;background:var(--paper-dark);border-radius:6px;"></div>`}</a>
       <div>
         <h3>${escapeHtml(title)}</h3>
         <p>${escapeHtml(author)}</p>
@@ -1119,6 +1160,7 @@ function openBookModal(title, author){
       </div>
       <button class="btn-ghost modal-close" id="closeModal">닫기</button>
     </div>
+    <div class="book-info" id="bookInfoBox">${bookInfoInnerHtml(title, author)}</div>
     <div>${related.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map(r=>{
       const isMine = myName && r.reviewer.trim()===myName;
       const editing = editingId === r.id;
@@ -1141,6 +1183,7 @@ function openBookModal(title, author){
   `;
   $('#modalBack').classList.add('open');
   $('#closeModal').addEventListener('click', closeModal);
+  loadBookInfo(title, author);
 }
 function openReviewerModal(name){
   currentModalBook = null;
