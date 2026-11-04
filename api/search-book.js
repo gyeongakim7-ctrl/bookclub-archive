@@ -1,5 +1,5 @@
-// Vercel 서버리스 함수: 브라우저가 아니라 서버에서 알라딘 API를 대신 호출합니다.
-// 그래서 TTBKey가 방문자에게 절대 노출되지 않아요.
+// Vercel 서버리스 함수: 브라우저가 아니라 서버에서 카카오 도서 검색 API를 대신 호출합니다.
+// 그래서 REST API 키가 방문자에게 절대 노출되지 않아요.
 
 export default async function handler(req, res) {
   const q = req.query.q;
@@ -7,33 +7,29 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: '검색어(q)가 필요해요.' });
   }
 
-  const ttbKey = (process.env.ALADIN_TTB_KEY || '').trim();
+  const key = (process.env.KAKAO_REST_API_KEY || '').trim();
 
-  if (!ttbKey) {
-    return res.status(500).json({ error: 'Vercel 환경변수(ALADIN_TTB_KEY)가 설정되지 않았어요.' });
+  if (!key) {
+    return res.status(500).json({ error: 'Vercel 환경변수(KAKAO_REST_API_KEY)가 설정되지 않았어요.' });
   }
 
   try {
-    const url = `https://www.aladin.co.kr/ttb/api/ItemSearch.aspx?ttbkey=${ttbKey}&Query=${encodeURIComponent(q)}&QueryType=Title&MaxResults=8&start=1&SearchTarget=Book&output=js&Version=20131101&Cover=Big`;
-    const aladinRes = await fetch(url);
+    const url = `https://dapi.kakao.com/v3/search/book?query=${encodeURIComponent(q)}&size=8`;
+    const kakaoRes = await fetch(url, { headers: { Authorization: `KakaoAK ${key}` } });
 
-    if (!aladinRes.ok) {
-      const errText = await aladinRes.text();
-      return res.status(aladinRes.status).json({ error: '알라딘 API 오류', detail: errText });
+    if (!kakaoRes.ok) {
+      const errText = await kakaoRes.text();
+      return res.status(kakaoRes.status).json({ error: '카카오 API 오류', detail: errText });
     }
 
-    const data = await aladinRes.json();
+    const data = await kakaoRes.json();
 
-    if (data.errorCode) {
-      return res.status(400).json({ error: '알라딘 API 오류', detail: data.errorMessage });
-    }
-
-    const items = (data.item || []).map(it => ({
+    const items = (data.documents || []).map(it => ({
       title: it.title || '',
-      author: it.author || '',
+      author: (it.authors || []).join(', '),
       publisher: it.publisher || '',
-      thumbnail: it.cover || '',
-      isbn: it.isbn13 || it.isbn || ''
+      thumbnail: it.thumbnail || '',
+      isbn: (it.isbn || '').split(' ').pop()
     }));
 
     res.status(200).json({ items });
