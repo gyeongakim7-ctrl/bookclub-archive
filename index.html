@@ -45,6 +45,9 @@
   .hero.has-meme .hero-img{display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:contain;}
   .hero.has-meme::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%); pointer-events:none;}
   .hero.has-meme h1{position:absolute; z-index:2; left:16px; right:16px; bottom:10px; margin:0; text-align:center; font-size:clamp(46px,11vw,92px); line-height:1; color:#fff; letter-spacing:-.03em; transform:rotate(-2deg); paint-order:stroke fill; -webkit-text-stroke:9px #000; text-shadow:0 4px 0 #000, 3px 0 0 #000, -3px 0 0 #000;}
+  .hero.has-meme.pos-top::after{background:linear-gradient(0deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 100%);}
+  .hero.has-meme.pos-top h1{bottom:auto; top:12px;}
+  .hero.has-meme.pos-top .hero-next{top:auto; bottom:10px;}
   .hero.has-meme .hero-caption{display:block; position:absolute; z-index:2; top:10px; left:14px; right:14px; margin:0; text-align:center; color:#fff; font-weight:900; font-size:clamp(16px,4vw,24px); paint-order:stroke fill; -webkit-text-stroke:6px #000; text-shadow:0 2px 0 #000;}
   .hero.has-meme .hero-caption:empty{display:none;}
   .hero.has-meme .hero-next{display:block; position:absolute; z-index:2; right:10px; top:10px; font-size:11.5px; font-weight:800; color:#fff; background:rgba(0,0,0,.5); padding:4px 10px; border-radius:999px;}
@@ -1344,6 +1347,7 @@ function showRandomMeme(){
   $('#memeImg').src = url;
   $('#heroBg').style.backgroundImage = `url("${url}")`;
   $('#memeCaption').textContent = m.caption || '';
+  $('#hero').classList.toggle('pos-top', m.pos === 'top');
 }
 async function loadMemes(){
   try{
