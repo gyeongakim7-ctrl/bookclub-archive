@@ -48,17 +48,20 @@
   .add-panel{padding:28px; margin-bottom:34px;}
   .add-panel h2{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:20px; margin:0 0 4px; color:var(--ink);}
   .add-panel .hint{color:var(--ink-soft); font-size:13px; margin:0 0 18px;}
-  .honor-panel{padding:24px 28px; margin-bottom:34px;}
-  .honor-panel h2{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:18px; margin:0 0 4px; color:var(--ink);}
-  .honor-panel .hint{color:var(--ink-soft); font-size:13px; margin:0 0 16px;}
-  .honor-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
-  .meetup-panel{padding:24px 28px; margin-bottom:34px;}
-  .meetup-panel h2{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:18px; margin:0 0 4px; color:var(--ink);}
-  .meetup-panel .hint{color:var(--ink-soft); font-size:13px; margin:0 0 16px;}
+  .meetup-card{max-width:560px; margin:14px 0 0; background:rgba(255,255,255,.75); border:1.5px solid rgba(255,255,255,.9); border-radius:16px; overflow:hidden; box-shadow:0 6px 16px rgba(255,143,163,.16);}
+  .meetup-banner{display:flex; align-items:center; gap:10px; flex-wrap:wrap; width:100%; border-radius:0; padding:13px 16px; background:transparent; color:var(--coral-dark); font-size:14px; font-weight:800; text-align:left;}
+  .meetup-banner.confirmed{background:linear-gradient(135deg,var(--coral),var(--coral-dark)); color:#fff;}
+  .meetup-banner-date{font-size:16px; font-weight:900;}
+  .meetup-banner-dday{background:rgba(255,255,255,.25); padding:3px 10px; border-radius:999px; font-size:12px;}
+  .meetup-chevron{margin-left:auto; transition:transform .2s ease;}
+  .meetup-card.open .meetup-chevron{transform:rotate(180deg);}
+  .meetup-panel{display:none; padding:16px 18px 18px; background:#fff;}
+  .meetup-card.open .meetup-panel{display:block;}
+  .meetup-panel .hint{color:var(--ink-soft); font-size:13px; margin:0 0 14px;}
   .meetup-cal{margin-bottom:18px;}
   .meetup-cal-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center;}
   .meetup-cal-weekday{font-size:11px; font-weight:800; color:var(--ink-soft); padding:4px 0;}
-  .meetup-cal-cell{aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:12.5px; border-radius:8px; color:var(--ink);}
+  .meetup-cal-cell{aspect-ratio:1.5; display:flex; align-items:center; justify-content:center; font-size:12.5px; border-radius:8px; color:var(--ink);}
   .meetup-cal-cell.empty{visibility:hidden;}
   .meetup-cal-cell.today{border:1.5px solid var(--coral);}
   .meetup-cal-cell.candidate{background:#FFE9E4; color:var(--coral-dark); font-weight:800;}
@@ -74,10 +77,6 @@
   .meetup-row-actions{display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
   .meetup-vote-btn{background:#fff; border:1.5px solid var(--paper-dark); color:var(--ink-soft); font-size:12.5px; font-weight:700; padding:6px 12px; border-radius:999px;}
   .meetup-vote-btn.active{background:linear-gradient(135deg,var(--coral),var(--coral-dark)); color:#fff; border-color:transparent;}
-  .meetup-banner{display:none; align-items:center; gap:10px; flex-wrap:wrap; max-width:560px; margin:14px 0 0; padding:12px 16px; border-radius:14px; background:linear-gradient(135deg,var(--coral),var(--coral-dark)); color:#fff; box-shadow:0 6px 16px rgba(255,107,133,.28); cursor:pointer; font-size:14px; font-weight:800;}
-  .meetup-banner.show{display:flex;}
-  .meetup-banner-date{font-size:16px; font-weight:900;}
-  .meetup-banner-dday{margin-left:auto; background:rgba(255,255,255,.25); padding:3px 10px; border-radius:999px; font-size:12px;}
   .meetup-voters{flex-basis:100%; display:flex; flex-wrap:wrap; gap:5px;}
   .meetup-voter{font-size:11.5px; font-weight:700; color:var(--coral-dark); background:#FFE9E4; padding:3px 10px; border-radius:999px;}
   .meetup-confirm-btn{font-size:12px; padding:6px 12px;}
@@ -85,13 +84,6 @@
   .meetup-empty{color:var(--ink-soft); font-size:13px; text-align:center; padding:20px 0;}
   .meetup-add{display:flex; gap:8px; flex-wrap:wrap;}
   .meetup-add input{flex:1; min-width:160px; font-family:'Noto Sans KR',sans-serif;}
-  .honor-card{background:linear-gradient(150deg,#FFF3EF,#FFF9F6); border:1.5px solid var(--paper-dark); border-radius:16px; padding:16px; text-align:center;}
-  .honor-emoji{font-size:26px; display:block; margin-bottom:6px;}
-  .honor-label{font-size:11px; font-weight:800; color:var(--coral-dark); text-transform:uppercase; letter-spacing:.04em; margin:0 0 8px;}
-  .honor-value{font-size:15px; font-weight:800; color:var(--ink); margin:0; line-height:1.35; cursor:pointer;}
-  .honor-value:hover{text-decoration:underline;}
-  .honor-sub{font-size:12px; color:var(--gold); font-weight:700; margin:4px 0 0;}
-  .honor-empty{font-size:12px; color:var(--ink-soft); margin:0; line-height:1.4;}
   .search-row{display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
   input[type=text], input[type=search], input[type=date], textarea{font-family:'Noto Sans KR',sans-serif; border:1.5px solid var(--paper-dark); border-radius:14px; padding:12px 14px; font-size:14.5px; color:var(--ink); background:#FFFBF8; width:100%;}
   input:focus, textarea:focus{outline:2px solid var(--coral); outline-offset:1px; border-color:var(--coral);}
@@ -133,34 +125,36 @@
   .tab.active{background:linear-gradient(135deg,var(--coral),var(--coral-dark)); color:#fff; border-color:transparent;}
   .year-group{margin-bottom:28px;}
   .year-group:last-child{margin-bottom:0;}
+  .my-year-card{padding:22px 24px; margin-bottom:26px; background:linear-gradient(135deg,#FFF3EF,#FFF9F6);}
+  .my-year-label{font-size:13px; font-weight:800; color:var(--coral-dark); margin:0;}
+  .my-year-count{margin:2px 0 0; font-size:16px; font-weight:800; color:var(--ink);}
+  .my-year-count b{font-size:46px; font-weight:900; color:var(--coral-dark); margin-right:4px; line-height:1.1;}
+  .my-month-bars{display:flex; align-items:flex-end; gap:5px; margin-top:12px;}
+  .mm{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10.5px; color:var(--ink-soft); font-weight:700;}
+  .mm-n{height:12px; line-height:12px; color:var(--coral-dark);}
+  .mm-bar{width:100%; max-width:24px; border-radius:6px 6px 3px 3px; background:var(--paper-dark);}
+  .mm-bar.on{background:linear-gradient(180deg,var(--coral),var(--coral-dark));}
+  .my-year-sub{font-size:12px; color:var(--ink-soft); margin:12px 0 0;}
   .year-title{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:17px; color:var(--ink); margin:0 0 14px; display:flex; align-items:center; justify-content:space-between;}
   .year-title-meta{display:flex; align-items:center; gap:8px;}
   .year-count{font-family:'Noto Sans KR',sans-serif; font-weight:700; font-size:12.5px; color:var(--ink-soft);}
-  .shelf-nav{width:26px; height:26px; border-radius:50%; background:#fff; border:1.5px solid var(--paper-dark); color:var(--ink-soft); font-size:14px; padding:0; display:inline-flex; align-items:center; justify-content:center; line-height:1;}
-  .shelf-nav:hover{background:#FFF3EF; color:var(--coral-dark);}
-  .shelf-row-wrap{overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0 -4px; padding:0 4px 4px;}
-  .shelf-row-wrap::-webkit-scrollbar{display:none;}
-  .shelf-row{display:flex; align-items:flex-end; gap:18px; padding:8px 6px 16px; position:relative; width:max-content; min-width:100%; border-bottom:1.5px solid var(--paper-dark);}
-  .shelf-scrollbar{height:14px; margin:6px 6px 0; position:relative; display:flex; align-items:center; touch-action:none; cursor:pointer;}
-  .shelf-scrollbar::before{content:""; position:absolute; left:0; right:0; top:50%; height:4px; transform:translateY(-50%); background:var(--paper-dark); border-radius:99px;}
-  .shelf-scrollbar-thumb{position:absolute; top:50%; left:0; height:6px; width:30%; transform:translateY(-50%); background:var(--coral); border-radius:99px; cursor:grab; touch-action:none;}
-  .shelf-scrollbar-thumb:active{cursor:grabbing; background:var(--coral-dark);}
-  .shelf-book{cursor:pointer; width:132px; flex-shrink:0; position:relative; z-index:1;}
+  .shelf-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:26px 18px; padding:4px 2px 22px; border-bottom:1.5px solid var(--paper-dark);}
+  .shelf-book{cursor:pointer; position:relative; z-index:1; min-width:0;}
   .shelf-cover{width:100%; aspect-ratio:2/3; border-radius:12px; overflow:hidden; background:var(--paper-dark); box-shadow:0 10px 18px rgba(255,143,163,.22); position:relative; margin-bottom:8px; transition:transform .15s ease;}
   .shelf-book:hover .shelf-cover{transform:translateY(-6px) rotate(-1deg);}
   .shelf-cover img{width:100%; height:100%; object-fit:cover; display:block;}
   .shelf-cover .no-cover{display:flex; align-items:center; justify-content:center; height:100%; font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:12px; color:var(--ink-soft); padding:8px; text-align:center; background:linear-gradient(135deg,#FFE7D2,#FFD9E2);}
   .shelf-cover .count-badge{position:absolute; top:6px; right:6px; background:var(--coral-dark); color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px;}
-  .shelf-title{font-size:13px; font-weight:700; line-height:1.35; margin:0 0 2px;}
-  .shelf-author{font-size:11.5px; color:var(--ink-soft); margin:0 0 4px;}
+  .shelf-title{font-size:13px; font-weight:700; line-height:1.35; margin:0 0 2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .shelf-author{font-size:11.5px; color:var(--ink-soft); margin:0 0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .shelf-rating{font-size:12px; color:var(--gold); font-weight:800;}
   .feed-item{padding:20px 0; border-bottom:1px solid var(--paper-dark); display:flex; gap:16px;}
   .feed-item:last-child{border-bottom:none;}
   .feed-cover{width:56px; height:80px; border-radius:12px; object-fit:cover; background:var(--paper-dark); flex-shrink:0;}
   .feed-body{flex:1; min-width:0;}
   .feed-top{display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap;}
-  .feed-cover.honor-book-link, .feed-title.honor-book-link{cursor:pointer;}
-  .feed-title.honor-book-link:hover{text-decoration:underline;}
+  .feed-cover.open-book-link, .feed-title.open-book-link{cursor:pointer;}
+  .feed-title.open-book-link:hover{text-decoration:underline;}
   .feed-title{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:16px; margin:0; color:var(--ink);}
   .feed-author{font-size:12.5px; color:var(--ink-soft); margin:2px 0 6px;}
   .feed-reviewer{font-size:12.5px; color:#7C6FD8; font-weight:800;}
@@ -240,7 +234,10 @@
     <h1>대북클럽</h1>
     <p class="sub">매달 한 번, 스쳐 지나가던 책 소개를 여기에 쌓아둡니다. 내가 읽은 책, 별점, 한 줄 이상의 생각을 남기고 서로의 서재를 구경하세요.</p>
     <p class="notice">📢주의📢 이름은 별명, 실명 다 가능합니다. 다만, 꼭! 한 개로 통일해 주세요. 이름을 기준으로 내 서재 및 수정이 가능합니다.</p>
-    <div class="meetup-banner" id="meetupBanner"></div>
+    <div class="meetup-card" id="meetupCard">
+      <button type="button" class="meetup-banner" id="meetupBanner"><span>📅 이번 달 모임 날짜</span><span class="meetup-chevron">▾</span></button>
+      <div class="meetup-panel" id="meetupView"></div>
+    </div>
     <div class="stat-row" id="statRow"></div>
   </div>
 </header>
@@ -302,8 +299,6 @@
   </div>
 
   <div class="tabs">
-    <button class="tab" data-tab="honor">🏆 명예의 전당</button>
-    <button class="tab" data-tab="meetup">🗓️ 모임 날짜</button>
     <button class="tab active" data-tab="shelf">📚 책장</button>
     <button class="tab" data-tab="feed">🕒 최신 피드</button>
     <button class="tab" data-tab="myshelf">🙋 내 서재</button>
@@ -312,11 +307,6 @@
   <div id="shelfView"></div>
   <div id="feedView" style="display:none;"></div>
   <div id="myShelfView" style="display:none;"></div>
-  <div id="honorView" class="panel honor-panel" style="display:none;">
-    <p class="hint">이번 달과 그동안의 기록을 모아봤어요.</p>
-    <div class="honor-grid" id="honorRow"></div>
-  </div>
-  <div id="meetupView" class="panel meetup-panel" style="display:none;"></div>
 
 </div>
 
@@ -652,14 +642,11 @@ $$('.tab').forEach(t=>{
     $('#shelfView').style.display = tab==='shelf' ? 'block':'none';
     $('#feedView').style.display = tab==='feed' ? 'block':'none';
     $('#myShelfView').style.display = tab==='myshelf' ? 'block':'none';
-    $('#honorView').style.display = tab==='honor' ? 'block':'none';
-    $('#meetupView').style.display = tab==='meetup' ? 'block':'none';
     if(tab==='myshelf') renderMyShelf();
-    if(tab==='meetup') renderMeetup();
   });
 });
 
-$('#nameInput').addEventListener('input', ()=>{ if($('#meetupView').style.display!=='none') renderMeetup(); });
+$('#nameInput').addEventListener('input', ()=>{ if($('#meetupCard').classList.contains('open')) renderMeetup(); });
 
 // ---------- 렌더 ----------
 function escapeHtml(s){
@@ -694,22 +681,28 @@ function meetupCalendarHtml(now, candidates){
   const weekdays = ['일','월','화','수','목','금','토'].map(w=>`<div class="meetup-cal-weekday">${w}</div>`).join('');
   return `<div class="meetup-cal"><div class="meetup-cal-grid">${weekdays}${cells.join('')}</div></div>`;
 }
-function renderMeetupBanner(confirmed, now){
+function renderMeetupBanner(confirmed, candidates, now){
   const b = $('#meetupBanner');
   if(!b) return;
-  if(!confirmed){ b.classList.remove('show'); b.innerHTML = ''; return; }
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const diff = Math.round((new Date(confirmed.candidate_date + 'T00:00:00') - today) / 86400000);
-  const dday = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : '종료';
-  b.innerHTML = `<span>📌 ${now.getMonth()+1}월 모임</span><span class="meetup-banner-date">${formatMeetupDate(confirmed.candidate_date)}</span><span class="meetup-banner-dday">${dday}</span>`;
-  b.classList.add('show');
+  const m = now.getMonth()+1;
+  const chev = '<span class="meetup-chevron">▾</span>';
+  b.classList.toggle('confirmed', !!confirmed);
+  if(confirmed){
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.round((new Date(confirmed.candidate_date + 'T00:00:00') - today) / 86400000);
+    const dday = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : '종료';
+    b.innerHTML = `<span>📌 ${m}월 모임</span><span class="meetup-banner-date">${formatMeetupDate(confirmed.candidate_date)}</span><span class="meetup-banner-dday">${dday}</span>${chev}`;
+  }else if(candidates.length){
+    b.innerHTML = `<span>🗳️ ${m}월 모임 날짜 투표 중 · 후보 ${candidates.length}개</span>${chev}`;
+  }else{
+    b.innerHTML = `<span>📅 이번 달 모임 날짜를 정해볼까요?</span>${chev}`;
+  }
 }
 function renderMeetup(){
   const el = $('#meetupView');
   if(!el) return;
   const now = new Date();
   const month = currentMonthStr(now);
-  const monthLabel = `${now.getFullYear()}년 ${now.getMonth()+1}월`;
   const myName = ($('#nameInput').value || '').trim();
 
   const candidates = meetupPolls.filter(p=>p.month===month).map(p=>({
@@ -718,10 +711,9 @@ function renderMeetup(){
   })).sort((a,b)=> a.candidate_date.localeCompare(b.candidate_date));
 
   const confirmed = candidates.find(c=>c.confirmed);
-  renderMeetupBanner(confirmed, now);
+  renderMeetupBanner(confirmed, candidates, now);
 
   el.innerHTML = `
-    <h2>🗓️ ${monthLabel} 모임 날짜</h2>
     <p class="hint">후보 날짜에 투표하고, 다 같이 갈 날짜를 확정해보세요.</p>
     ${meetupCalendarHtml(now, candidates)}
     ${confirmed ? `
@@ -767,10 +759,14 @@ function groupByBook(list){
   return Array.from(map.values());
 }
 
-function bookYear(b){
+function bookYM(b){
   const dates = b.reviews.map(r => r.read_date || r.created_at).filter(Boolean).sort();
-  return new Date(dates[0]).getFullYear();
+  const d = dates[0] || '';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d)){ const [y,m] = d.split('-'); return [Number(y), Number(m)]; }
+  const dt = new Date(d);
+  return [dt.getFullYear(), dt.getMonth()+1];
 }
+function bookYear(b){ return bookYM(b)[0]; }
 
 function bookCardHtml(b){
   const avg = (b.reviews.reduce((s,r)=>s+r.rating,0)/b.reviews.length).toFixed(1);
@@ -799,23 +795,14 @@ function renderShelfInto(el, list, emptyTitle, emptyBody){
     byYear.get(y).push(b);
   });
   const years = Array.from(byYear.keys()).sort((a,b)=>b-a);
-  const prefix = el.id || ('shelf' + Math.random().toString(36).slice(2));
-  el.innerHTML = years.map(y=>{
-    const rowId = `${prefix}-row-${y}`;
-    return `
+  el.innerHTML = years.map(y=>`
     <div class="year-group">
       <h3 class="year-title">
         <span>${y}년</span>
-        <span class="year-title-meta">
-          <span class="year-count">${byYear.get(y).length}권</span>
-          <button class="shelf-nav" data-dir="-1" data-row="${rowId}">‹</button>
-          <button class="shelf-nav" data-dir="1" data-row="${rowId}">›</button>
-        </span>
+        <span class="year-count">${byYear.get(y).length}권</span>
       </h3>
-      <div class="shelf-row-wrap" id="${rowId}"><div class="shelf-row">${byYear.get(y).map(bookCardHtml).join('')}</div></div>
-      <div class="shelf-scrollbar" data-for="${rowId}"><div class="shelf-scrollbar-thumb"></div></div>
-    </div>`;
-  }).join('');
+      <div class="shelf-grid">${byYear.get(y).map(bookCardHtml).join('')}</div>
+    </div>`).join('');
 
   $$('.shelf-book', el).forEach(card=>{
     card.addEventListener('click', ()=>{
@@ -823,70 +810,9 @@ function renderShelfInto(el, list, emptyTitle, emptyBody){
       openBookModal(title, author);
     });
   });
-
-  years.forEach(y=>bindShelfScrollbar(`${prefix}-row-${y}`));
 }
 
-function bindShelfScrollbar(rowId){
-  const wrap = document.getElementById(rowId);
-  const bar = document.querySelector(`.shelf-scrollbar[data-for="${rowId}"]`);
-  if(!wrap || !bar) return;
-  const row = wrap.querySelector('.shelf-row');
-  const thumb = bar.querySelector('.shelf-scrollbar-thumb');
-
-  function update(){
-    const viewW = wrap.clientWidth;
-    const contentW = row.scrollWidth;
-    if(contentW <= viewW + 1){ bar.style.display = 'none'; return; }
-    bar.style.display = 'flex';
-    const trackW = bar.clientWidth;
-    const thumbW = Math.max(28, (viewW / contentW) * trackW);
-    thumb.style.width = thumbW + 'px';
-    const maxScroll = contentW - viewW;
-    const ratio = maxScroll > 0 ? wrap.scrollLeft / maxScroll : 0;
-    thumb.style.transform = `translateY(-50%) translateX(${ratio * (trackW - thumbW)}px)`;
-  }
-  wrap.addEventListener('scroll', update);
-  window.addEventListener('resize', update);
-  update();
-
-  function scrollToTrackX(clientX){
-    const rect = bar.getBoundingClientRect();
-    const trackW = bar.clientWidth;
-    const thumbW = thumb.offsetWidth;
-    const usable = trackW - thumbW;
-    const x = Math.min(Math.max(clientX - rect.left - thumbW/2, 0), usable);
-    const maxScroll = row.scrollWidth - wrap.clientWidth;
-    wrap.scrollLeft = usable > 0 ? (x / usable) * maxScroll : 0;
-  }
-
-  let dragging = false, dragStartX = 0, dragStartScroll = 0;
-  thumb.addEventListener('pointerdown', (e)=>{
-    dragging = true;
-    dragStartX = e.clientX;
-    dragStartScroll = wrap.scrollLeft;
-    thumb.setPointerCapture(e.pointerId);
-    e.preventDefault();
-    e.stopPropagation();
-  });
-  thumb.addEventListener('pointermove', (e)=>{
-    if(!dragging) return;
-    const trackW = bar.clientWidth;
-    const thumbW = thumb.offsetWidth;
-    const usable = trackW - thumbW;
-    const maxScroll = row.scrollWidth - wrap.clientWidth;
-    const dx = e.clientX - dragStartX;
-    wrap.scrollLeft = dragStartScroll + (usable > 0 ? (dx / usable) * maxScroll : 0);
-  });
-  thumb.addEventListener('pointerup', ()=>{ dragging = false; });
-  thumb.addEventListener('pointercancel', ()=>{ dragging = false; });
-  bar.addEventListener('pointerdown', (e)=>{
-    if(e.target === thumb) return;
-    scrollToTrackX(e.clientX);
-  });
-}
-
-function render(){ renderStats(); renderHonors(); renderShelf(); renderFeed(); renderMyShelf(); }
+function render(){ renderStats(); renderShelf(); renderFeed(); renderMyShelf(); }
 
 function renderStats(){
   const books = groupByBook(entries);
@@ -897,75 +823,6 @@ function renderStats(){
     <div class="stat"><b>${entries.length}</b><span>남긴 리뷰</span></div>
     <div class="stat"><b>${reviewers.size}</b><span>참여 멤버</span></div>
     <div class="stat"><b>${avg}</b><span>평균 별점</span></div>
-  `;
-}
-
-function renderHonors(){
-  const el = $('#honorRow');
-  if(!el) return;
-  if(entries.length === 0){
-    el.innerHTML = `<div class="honor-card"><span class="honor-emoji">📖</span><p class="honor-empty">첫 책을 기록하면 여기에 기록이 쌓여요.</p></div>`;
-    return;
-  }
-
-  const now = new Date();
-  const monthEntries = entries.filter(e=>{
-    const d = new Date(e.created_at);
-    return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth();
-  });
-  const reviewerCounts = {};
-  monthEntries.forEach(e=>{
-    const n = e.reviewer.trim();
-    reviewerCounts[n] = (reviewerCounts[n]||0) + 1;
-  });
-  const reviewKing = Object.entries(reviewerCounts).sort((a,b)=>b[1]-a[1])[0];
-
-  const books = groupByBook(entries);
-  const mostReviewed = [...books].sort((a,b)=>b.reviews.length-a.reviews.length)[0];
-
-  const topRated = books
-    .filter(b=>b.reviews.length>=2)
-    .map(b=>({ ...b, avg: b.reviews.reduce((s,r)=>s+r.rating,0)/b.reviews.length }))
-    .sort((a,b)=>b.avg-a.avg)[0];
-
-  const reactionCounts = {};
-  reactions.forEach(r=>{
-    const entry = entries.find(e=>e.id===r.entry_id);
-    if(!entry) return;
-    const n = entry.reviewer.trim();
-    reactionCounts[n] = (reactionCounts[n]||0) + 1;
-  });
-  const reactionKing = Object.entries(reactionCounts).sort((a,b)=>b[1]-a[1])[0];
-
-  el.innerHTML = `
-    <div class="honor-card">
-      <span class="honor-emoji">👑</span>
-      <p class="honor-label">이달의 리뷰왕</p>
-      ${reviewKing
-        ? `<p class="honor-value reviewer-link" data-reviewer="${escapeHtml(reviewKing[0])}">${escapeHtml(reviewKing[0])}</p><p class="honor-sub">리뷰 ${reviewKing[1]}개</p>`
-        : `<p class="honor-empty">이번 달 리뷰가 아직 없어요</p>`}
-    </div>
-    <div class="honor-card">
-      <span class="honor-emoji">📚</span>
-      <p class="honor-label">최다 리뷰 도서</p>
-      ${mostReviewed
-        ? `<p class="honor-value honor-book-link" data-title="${escapeHtml(mostReviewed.title)}" data-author="${escapeHtml(mostReviewed.author||'')}">${escapeHtml(mostReviewed.title)}</p><p class="honor-sub">리뷰 ${mostReviewed.reviews.length}개</p>`
-        : ''}
-    </div>
-    <div class="honor-card">
-      <span class="honor-emoji">⭐</span>
-      <p class="honor-label">최고 평점 도서</p>
-      ${topRated
-        ? `<p class="honor-value honor-book-link" data-title="${escapeHtml(topRated.title)}" data-author="${escapeHtml(topRated.author||'')}">${escapeHtml(topRated.title)}</p><p class="honor-sub">★ ${topRated.avg.toFixed(1)} · ${topRated.reviews.length}명</p>`
-        : `<p class="honor-empty">2명 이상 리뷰한 책이 아직 없어요</p>`}
-    </div>
-    <div class="honor-card">
-      <span class="honor-emoji">💖</span>
-      <p class="honor-label">반응왕</p>
-      ${reactionKing
-        ? `<p class="honor-value reviewer-link" data-reviewer="${escapeHtml(reactionKing[0])}">${escapeHtml(reactionKing[0])}</p><p class="honor-sub">받은 반응 ${reactionKing[1]}개</p>`
-        : `<p class="honor-empty">아직 반응이 없어요</p>`}
-    </div>
   `;
 }
 
@@ -981,7 +838,30 @@ function renderMyShelf(){
     return;
   }
   const mine = entries.filter(e=>e.reviewer.trim()===myName);
-  renderShelfInto(el, mine, `${escapeHtml(myName)}님의 서재가 비어있어요`, '책을 기록하면 여기서 모아볼 수 있어요.');
+  const myBooks = groupByBook(mine);
+  const thisYear = new Date().getFullYear();
+  const months = Array(12).fill(0);
+  let yearCount = 0;
+  myBooks.forEach(b=>{ const [y,m] = bookYM(b); if(y===thisYear){ yearCount++; months[m-1]++; } });
+  const maxM = Math.max(1, ...months);
+  const bars = months.map((c,i)=>`<div class="mm"><span class="mm-n">${c||''}</span><div class="mm-bar ${c?'on':''}" style="height:${c ? Math.max(8, c/maxM*40) : 4}px"></div><span>${i+1}</span></div>`).join('');
+  const summary = `
+    <div class="panel my-year-card">
+      <p class="my-year-label">${thisYear}년, ${escapeHtml(myName)}님이 읽은 책</p>
+      <p class="my-year-count"><b>${yearCount}</b>권</p>
+      <div class="my-month-bars">${bars}</div>
+      <p class="my-year-sub">지금까지 기록한 책 총 ${myBooks.length}권${yearCount===0 ? ' · 올해 첫 책을 기록해보세요!' : ''}</p>
+    </div>`;
+  const shelfHost = document.createElement('div');
+  renderShelfInto(shelfHost, mine, `${escapeHtml(myName)}님의 서재가 비어있어요`, '책을 기록하면 여기서 모아볼 수 있어요.');
+  el.innerHTML = summary;
+  while(shelfHost.firstChild) el.appendChild(shelfHost.firstChild);
+  $$('.shelf-book', el).forEach(card=>{
+    card.addEventListener('click', ()=>{
+      const [title, author] = card.dataset.key.split('|');
+      openBookModal(title, author);
+    });
+  });
 }
 
 function editFormHtml(e){
@@ -1083,10 +963,10 @@ function renderFeed(){
     const editing = editingId === e.id;
     return `
       <div class="feed-item">
-        ${e.thumbnail ? `<img class="feed-cover honor-book-link" data-title="${escapeHtml(e.title)}" data-author="${escapeHtml(e.author||'')}" src="${e.thumbnail}">` : `<div class="feed-cover honor-book-link" data-title="${escapeHtml(e.title)}" data-author="${escapeHtml(e.author||'')}"></div>`}
+        ${e.thumbnail ? `<img class="feed-cover open-book-link" data-title="${escapeHtml(e.title)}" data-author="${escapeHtml(e.author||'')}" src="${e.thumbnail}">` : `<div class="feed-cover open-book-link" data-title="${escapeHtml(e.title)}" data-author="${escapeHtml(e.author||'')}"></div>`}
         <div class="feed-body">
           <div class="feed-top">
-            <p class="feed-title honor-book-link" data-title="${escapeHtml(e.title)}" data-author="${escapeHtml(e.author||'')}">${escapeHtml(e.title)}</p>
+            <p class="feed-title open-book-link" data-title="${escapeHtml(e.title)}" data-author="${escapeHtml(e.author||'')}">${escapeHtml(e.title)}</p>
             <span class="feed-date">${dateStr}</span>
           </div>
           <p class="feed-author">${escapeHtml(e.author||'')}</p>
@@ -1204,15 +1084,8 @@ document.body.addEventListener('click', async (e)=>{
   const link = e.target.closest('.reviewer-link');
   if(link){ openReviewerModal(link.dataset.reviewer); return; }
 
-  const bookLink = e.target.closest('.honor-book-link');
+  const bookLink = e.target.closest('.open-book-link');
   if(bookLink){ openBookModal(bookLink.dataset.title, bookLink.dataset.author); return; }
-
-  const navBtn = e.target.closest('.shelf-nav');
-  if(navBtn){
-    const wrap = document.getElementById(navBtn.dataset.row);
-    if(wrap) wrap.scrollBy({ left: navBtn.dataset.dir==='1' ? wrap.clientWidth*0.85 : -wrap.clientWidth*0.85, behavior:'smooth' });
-    return;
-  }
 
   const starHit = e.target.closest('.star-input-hits span');
   if(starHit){
@@ -1439,7 +1312,7 @@ document.body.addEventListener('keydown', (e)=>{
   }
 });
 
-$('#meetupBanner').addEventListener('click', ()=>{ document.querySelector('.tab[data-tab="meetup"]').click(); document.querySelector('.tabs').scrollIntoView({behavior:'smooth'}); });
+$('#meetupBanner').addEventListener('click', ()=>{ $('#meetupCard').classList.toggle('open'); });
 
 // ---------- 시작 ----------
 loadMyName();
