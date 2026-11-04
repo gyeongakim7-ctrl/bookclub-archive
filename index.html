@@ -38,6 +38,17 @@
   .header-inner{max-width:1040px;margin:0 auto;position:relative;z-index:2;}
   .eyebrow{font-size:13px; letter-spacing:.16em; color:var(--coral-dark); text-transform:uppercase; font-weight:800; margin:0 0 10px;}
   h1{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:clamp(34px,5vw,50px); color:var(--ink); margin:0 0 12px; letter-spacing:-.02em;}
+  .hero{position:relative; margin:0 0 14px;}
+  .hero-bg,.hero-img,.hero-caption,.hero-next{display:none;}
+  .hero.has-meme{height:clamp(220px,46vw,340px); border-radius:24px; overflow:hidden; cursor:pointer; box-shadow:0 10px 26px rgba(120,60,40,.25); background:#222;}
+  .hero.has-meme .hero-bg{display:block; position:absolute; inset:-20px; background-size:cover; background-position:center; filter:blur(18px) brightness(.8);}
+  .hero.has-meme .hero-img{display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:contain;}
+  .hero.has-meme::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%); pointer-events:none;}
+  .hero.has-meme h1{position:absolute; z-index:2; left:16px; right:16px; bottom:10px; margin:0; text-align:center; font-size:clamp(46px,11vw,92px); line-height:1; color:#fff; letter-spacing:-.03em; transform:rotate(-2deg); paint-order:stroke fill; -webkit-text-stroke:9px #000; text-shadow:0 4px 0 #000, 3px 0 0 #000, -3px 0 0 #000;}
+  .hero.has-meme .hero-caption{display:block; position:absolute; z-index:2; top:10px; left:14px; right:14px; margin:0; text-align:center; color:#fff; font-weight:900; font-size:clamp(16px,4vw,24px); paint-order:stroke fill; -webkit-text-stroke:6px #000; text-shadow:0 2px 0 #000;}
+  .hero.has-meme .hero-caption:empty{display:none;}
+  .hero.has-meme .hero-next{display:block; position:absolute; z-index:2; right:10px; top:10px; font-size:11.5px; font-weight:800; color:#fff; background:rgba(0,0,0,.5); padding:4px 10px; border-radius:999px;}
+  .hero.has-meme .hero-caption:not(:empty) ~ .hero-next{top:auto; bottom:10px; right:10px;}
   .sub{color:#8A6F63; font-size:15px; max-width:520px; line-height:1.6; margin:0;}
   .notice{background:rgba(255,255,255,.6); border:1.5px solid rgba(255,255,255,.85); border-radius:12px; padding:10px 14px; font-size:13px; color:#7A5C4E; max-width:560px; line-height:1.6; margin:14px 0 0;}
   .stat-row{display:flex; gap:28px; margin-top:26px; flex-wrap:wrap;}
@@ -58,12 +69,6 @@
   .meetup-panel{display:none; padding:16px 18px 18px; background:#fff;}
   .meetup-card.open .meetup-panel{display:block;}
   .meetup-panel .hint{color:var(--ink-soft); font-size:13px; margin:0 0 14px;}
-  .meme-banner{position:relative; max-width:560px; margin:14px 0 0; border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 6px 16px rgba(255,143,163,.16); cursor:pointer;}
-  .meme-banner[hidden]{display:none;}
-  .meme-banner img{display:block; width:100%; max-height:280px; object-fit:contain; background:#FFF6F2;}
-  .meme-caption{margin:0; padding:9px 14px; font-size:13px; font-weight:700; color:#7A5C4E;}
-  .meme-caption:empty{display:none;}
-  .meme-next{position:absolute; right:10px; bottom:10px; font-size:11.5px; font-weight:800; color:#fff; background:rgba(0,0,0,.45); padding:4px 10px; border-radius:999px;}
   .meetup-cal{margin-bottom:18px;}
   .meetup-cal-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center;}
   .meetup-cal-weekday{font-size:11px; font-weight:800; color:var(--ink-soft); padding:4px 0;}
@@ -237,17 +242,18 @@
 <header>
   <div class="header-inner">
     <p class="eyebrow">✨ Book Club Archive</p>
-    <h1>대북클럽</h1>
+    <div class="hero" id="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <img class="hero-img" id="memeImg" alt="">
+      <p class="hero-caption" id="memeCaption"></p>
+      <h1>대북클럽</h1>
+      <span class="hero-next">↻ 다른 짤</span>
+    </div>
     <p class="sub">매달 한 번, 스쳐 지나가던 책 소개를 여기에 쌓아둡니다. 내가 읽은 책, 별점, 한 줄 이상의 생각을 남기고 서로의 서재를 구경하세요.</p>
     <p class="notice">📢주의📢 이름은 별명, 실명 다 가능합니다. 다만, 꼭! 한 개로 통일해 주세요. 이름을 기준으로 내 서재 및 수정이 가능합니다.</p>
     <div class="meetup-card" id="meetupCard">
       <button type="button" class="meetup-banner" id="meetupBanner"><span>📅 이번 달 모임 날짜</span><span class="meetup-chevron">▾</span></button>
       <div class="meetup-panel" id="meetupView"></div>
-    </div>
-    <div class="meme-banner" id="memeBanner" hidden>
-      <img id="memeImg" alt="독서 짤">
-      <p class="meme-caption" id="memeCaption"></p>
-      <span class="meme-next">↻ 다른 짤</span>
     </div>
     <div class="stat-row" id="statRow"></div>
   </div>
@@ -1325,7 +1331,7 @@ document.body.addEventListener('keydown', (e)=>{
 
 $('#meetupBanner').addEventListener('click', ()=>{ $('#meetupCard').classList.toggle('open'); });
 
-// ---------- 독서 짤 배너 ----------
+// ---------- 독서 짤 (제목 배경) ----------
 let memes = [];
 let lastMemeIdx = -1;
 function showRandomMeme(){
@@ -1334,7 +1340,9 @@ function showRandomMeme(){
   if(memes.length > 1 && i === lastMemeIdx) i = (i + 1) % memes.length;
   lastMemeIdx = i;
   const m = memes[i];
-  $('#memeImg').src = 'memes/' + encodeURIComponent(m.file);
+  const url = 'memes/' + encodeURIComponent(m.file);
+  $('#memeImg').src = url;
+  $('#heroBg').style.backgroundImage = `url("${url}")`;
   $('#memeCaption').textContent = m.caption || '';
 }
 async function loadMemes(){
@@ -1344,10 +1352,10 @@ async function loadMemes(){
     const list = await res.json();
     memes = (Array.isArray(list) ? list : []).filter(m=>m && m.file);
     if(!memes.length) return;
-    $('#memeImg').addEventListener('error', ()=>{ $('#memeBanner').hidden = true; });
-    $('#memeBanner').addEventListener('click', showRandomMeme);
+    $('#memeImg').addEventListener('error', ()=>{ $('#hero').classList.remove('has-meme'); });
+    $('#hero').addEventListener('click', showRandomMeme);
     showRandomMeme();
-    $('#memeBanner').hidden = false;
+    $('#hero').classList.add('has-meme');
   }catch(e){ console.error(e); }
 }
 
