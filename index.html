@@ -127,7 +127,7 @@
   .wish-panel{padding:22px 24px; margin-bottom:26px;}
   .wish-panel h2{font-weight:800; font-size:18px; margin:14px 0 4px; color:var(--ink);}
   .wish-panel .hint{color:var(--ink-soft); font-size:13px; margin:0 0 14px;}
-  .wish-hero{display:block; width:100%; height:auto; border-radius:16px;}
+  .wish-hero{display:block; width:100%; aspect-ratio:735/330; object-fit:cover; object-position:50% 95%; border-radius:16px;}
   .wish-pick{display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:#FFF3EF; border-radius:16px; padding:12px; margin-top:8px;}
   .wish-pick img{width:46px; height:66px; object-fit:cover; border-radius:6px;}
   .wish-pick .meta{flex:1; min-width:140px;}
@@ -332,6 +332,7 @@
   <div id="wishView" style="display:none;">
     <div class="panel wish-panel">
       <img class="wish-hero" src="img/wishlist.jpg" alt="책등만 읽은 책">
+      <h2>책 장바구니</h2>
       <p class="hint">읽고 싶은 책, 사놓고 아직 책등만 읽은 책을 담아두세요. 다 읽으면 "읽었어요"로 서재에 기록할 수 있어요.</p>
       <input type="search" id="wishSearch" placeholder="담아둘 책을 검색해보세요 (예: 아몬드)">
       <div class="search-results" id="wishResults"></div>
