@@ -332,7 +332,6 @@
   <div id="wishView" style="display:none;">
     <div class="panel wish-panel">
       <img class="wish-hero" src="img/wishlist.jpg" alt="책등만 읽은 책">
-      <h2>책등만 읽은 책</h2>
       <p class="hint">읽고 싶은 책, 사놓고 아직 책등만 읽은 책을 담아두세요. 다 읽으면 "읽었어요"로 서재에 기록할 수 있어요.</p>
       <input type="search" id="wishSearch" placeholder="담아둘 책을 검색해보세요 (예: 아몬드)">
       <div class="search-results" id="wishResults"></div>
@@ -1414,7 +1413,7 @@ document.body.addEventListener('click', async (e)=>{
     if(!wishPick) return;
     wishAdd.disabled = true;
     const ok = await addWish({ title: wishPick.title, author: wishPick.author, thumbnail: wishPick.thumbnail, adder: myName, memo: ($('#wishMemo').value || '').trim() });
-    if(ok){ saveMyName(myName); showToast('책등만 읽은 책에 담았어요 📚'); wishPick = null; renderWishPick(); await loadWishlist(); }
+    if(ok){ saveMyName(myName); showToast('위시리스트에 담았어요 📚'); wishPick = null; renderWishPick(); await loadWishlist(); }
     else wishAdd.disabled = false;
     return;
   }
