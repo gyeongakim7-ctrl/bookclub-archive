@@ -162,3 +162,18 @@ alter table meetup_votes enable row level security;
 create policy "누구나 읽기 가능" on meetup_votes for select using (true);
 create policy "누구나 쓰기 가능" on meetup_votes for insert with check (true);
 create policy "meetup_votes_delete" on meetup_votes for delete using (true);
+
+-- "책등만 읽은 책"(위시리스트). 다른 테이블과 같은 이유로 이름 일치 삭제는 앱 UI에서만 막아요.
+create table if not exists wishlist (
+  id bigint generated always as identity primary key,
+  title text not null,
+  author text,
+  thumbnail text,
+  adder text not null,
+  memo text,
+  created_at timestamptz default now()
+);
+alter table wishlist enable row level security;
+create policy "wishlist_select" on wishlist for select using (true);
+create policy "wishlist_insert" on wishlist for insert with check (true);
+create policy "wishlist_delete" on wishlist for delete using (true);

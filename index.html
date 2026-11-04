@@ -38,20 +38,7 @@
   .header-inner{max-width:1040px;margin:0 auto;position:relative;z-index:2;}
   .eyebrow{font-size:13px; letter-spacing:.16em; color:var(--coral-dark); text-transform:uppercase; font-weight:800; margin:0 0 10px;}
   h1{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:clamp(34px,5vw,50px); color:var(--ink); margin:0 0 12px; letter-spacing:-.02em;}
-  .hero{position:relative; margin:0 0 14px;}
-  .hero-bg,.hero-img,.hero-caption,.hero-next{display:none;}
-  .hero.has-meme{height:clamp(220px,46vw,340px); border-radius:24px; overflow:hidden; cursor:pointer; box-shadow:0 10px 26px rgba(120,60,40,.25); background:#222;}
-  .hero.has-meme .hero-bg{display:block; position:absolute; inset:-20px; background-size:cover; background-position:center; filter:blur(18px) brightness(.8);}
-  .hero.has-meme .hero-img{display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:contain;}
-  .hero.has-meme::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%); pointer-events:none;}
-  .hero.has-meme h1{position:absolute; z-index:2; left:16px; right:16px; bottom:10px; margin:0; text-align:center; font-size:clamp(46px,11vw,92px); line-height:1; color:#fff; letter-spacing:-.03em; transform:rotate(-2deg); paint-order:stroke fill; -webkit-text-stroke:9px #000; text-shadow:0 4px 0 #000, 3px 0 0 #000, -3px 0 0 #000;}
-  .hero.has-meme.pos-top::after{background:linear-gradient(0deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 100%);}
-  .hero.has-meme.pos-top h1{bottom:auto; top:12px;}
-  .hero.has-meme.pos-top .hero-next{top:auto; bottom:10px;}
-  .hero.has-meme .hero-caption{display:block; position:absolute; z-index:2; top:10px; left:14px; right:14px; margin:0; text-align:center; color:#fff; font-weight:900; font-size:clamp(16px,4vw,24px); paint-order:stroke fill; -webkit-text-stroke:6px #000; text-shadow:0 2px 0 #000;}
-  .hero.has-meme .hero-caption:empty{display:none;}
-  .hero.has-meme .hero-next{display:block; position:absolute; z-index:2; right:10px; top:10px; font-size:11.5px; font-weight:800; color:#fff; background:rgba(0,0,0,.5); padding:4px 10px; border-radius:999px;}
-  .hero.has-meme .hero-caption:not(:empty) ~ .hero-next{top:auto; bottom:10px; right:10px;}
+  .door-img{display:block; width:100%; max-width:480px; border-radius:20px; margin:0 0 18px; box-shadow:0 10px 26px rgba(120,60,40,.22);}
   .sub{color:#8A6F63; font-size:15px; max-width:520px; line-height:1.6; margin:0;}
   .notice{background:rgba(255,255,255,.6); border:1.5px solid rgba(255,255,255,.85); border-radius:12px; padding:10px 14px; font-size:13px; color:#7A5C4E; max-width:560px; line-height:1.6; margin:14px 0 0;}
   .stat-row{display:flex; gap:28px; margin-top:26px; flex-wrap:wrap;}
@@ -134,9 +121,29 @@
   .star-display-bg{color:#FFE3CC;}
   .star-display-fg{position:absolute; top:0; left:0; overflow:hidden; white-space:nowrap; color:var(--gold);}
   textarea{min-height:80px; resize:vertical; line-height:1.5;}
-  .tabs{display:flex; gap:8px; margin:0 0 20px;}
+  .tabs{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px;}
   .tab{padding:9px 18px; border-radius:999px; font-size:13.5px; font-weight:800; background:#fff; color:var(--ink-soft); border:1.5px solid var(--paper-dark);}
   .tab.active{background:linear-gradient(135deg,var(--coral),var(--coral-dark)); color:#fff; border-color:transparent;}
+  .wish-panel{padding:22px 24px; margin-bottom:26px;}
+  .wish-panel h2{font-weight:800; font-size:18px; margin:14px 0 4px; color:var(--ink);}
+  .wish-panel .hint{color:var(--ink-soft); font-size:13px; margin:0 0 14px;}
+  .wish-hero{display:block; width:100%; max-height:260px; object-fit:cover; border-radius:16px;}
+  .wish-pick{display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:#FFF3EF; border-radius:16px; padding:12px; margin-top:8px;}
+  .wish-pick img{width:46px; height:66px; object-fit:cover; border-radius:6px;}
+  .wish-pick .meta{flex:1; min-width:140px;}
+  .wish-pick .meta b{display:block; font-size:14px;}
+  .wish-pick .meta span{font-size:12px; color:var(--ink-soft);}
+  .wish-pick input{flex-basis:100%; margin:0;}
+  .wish-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:22px 16px;}
+  .wish-card{min-width:0;}
+  .wish-cover{aspect-ratio:2/3; border-radius:12px; overflow:hidden; background:var(--paper-dark); box-shadow:0 10px 18px rgba(255,143,163,.22);}
+  .wish-cover img{width:100%; height:100%; object-fit:cover; display:block;}
+  .wish-cover .no-cover{display:flex; align-items:center; justify-content:center; height:100%; padding:8px; text-align:center; font-weight:800; font-size:13px; color:var(--ink-soft);}
+  .wish-title{font-size:13px; font-weight:700; line-height:1.35; margin:8px 0 2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .wish-by{font-size:11.5px; color:var(--ink-soft); margin:0 0 4px;}
+  .wish-memo{font-size:12px; color:#7A5C4E; background:#FFF8F4; border-radius:10px; padding:6px 9px; margin:4px 0 6px; line-height:1.45;}
+  .wish-actions{display:flex; gap:6px; flex-wrap:wrap;}
+  .wish-read{font-size:11.5px; padding:5px 12px;}
   .year-group{margin-bottom:28px;}
   .year-group:last-child{margin-bottom:0;}
   .my-year-card{padding:22px 24px; margin-bottom:26px; background:linear-gradient(135deg,#FFF3EF,#FFF9F6);}
@@ -244,14 +251,9 @@
 
 <header>
   <div class="header-inner">
+    <img class="door-img" src="img/door.jpg" alt="야호 책 읽자!">
     <p class="eyebrow">✨ Book Club Archive</p>
-    <div class="hero" id="hero">
-      <div class="hero-bg" id="heroBg"></div>
-      <img class="hero-img" id="memeImg" alt="">
-      <p class="hero-caption" id="memeCaption"></p>
-      <h1>대북클럽</h1>
-      <span class="hero-next">↻ 다른 짤</span>
-    </div>
+    <h1>대북클럽</h1>
     <p class="sub">매달 한 번, 스쳐 지나가던 책 소개를 여기에 쌓아둡니다. 내가 읽은 책, 별점, 한 줄 이상의 생각을 남기고 서로의 서재를 구경하세요.</p>
     <p class="notice">📢주의📢 이름은 별명, 실명 다 가능합니다. 다만, 꼭! 한 개로 통일해 주세요. 이름을 기준으로 내 서재 및 수정이 가능합니다.</p>
     <div class="meetup-card" id="meetupCard">
@@ -322,11 +324,23 @@
     <button class="tab active" data-tab="shelf">📚 책장</button>
     <button class="tab" data-tab="feed">🕒 최신 피드</button>
     <button class="tab" data-tab="myshelf">🙋 내 서재</button>
+    <button class="tab" data-tab="wish">📚 책등만 읽은 책</button>
   </div>
 
   <div id="shelfView"></div>
   <div id="feedView" style="display:none;"></div>
   <div id="myShelfView" style="display:none;"></div>
+  <div id="wishView" style="display:none;">
+    <div class="panel wish-panel">
+      <img class="wish-hero" src="img/wishlist.jpg" alt="책등만 읽은 책">
+      <h2>책등만 읽은 책</h2>
+      <p class="hint">읽고 싶은 책, 사놓고 아직 책등만 읽은 책을 담아두세요. 다 읽으면 "읽었어요"로 서재에 기록할 수 있어요.</p>
+      <input type="search" id="wishSearch" placeholder="담아둘 책을 검색해보세요 (예: 아몬드)">
+      <div class="search-results" id="wishResults"></div>
+      <div id="wishPicked"></div>
+    </div>
+    <div id="wishList"></div>
+  </div>
 
 </div>
 
@@ -637,6 +651,7 @@ $('#submitBtn').addEventListener('click', async ()=>{
     read_date: readDate
   };
 
+  const wishRef = pendingWish && pendingWish.title === entry.title ? pendingWish : null;
   const ok = await insertEntry(entry);
 
   pickedBook = null;
@@ -650,8 +665,110 @@ $('#submitBtn').addEventListener('click', async ()=>{
     saveMyName(name);
     showToast('서재에 기록했어요 📖');
     loadEntries();
+    if(wishRef){ await deleteWish(wishRef.id); pendingWish = null; loadWishlist(); }
   }
 });
+
+// ---------- 책등만 읽은 책 (위시리스트) ----------
+let wishlist = [];
+let wishPick = null;
+let pendingWish = null;
+let wishDebounce = null;
+
+async function loadWishlist(){
+  const { data, error } = await sb.from('wishlist').select('*').order('created_at', { ascending:false });
+  if(error){ console.error(error); return; }
+  wishlist = data || [];
+  renderWishlist();
+}
+async function addWish(item){
+  const { error } = await sb.from('wishlist').insert([item]);
+  if(error){ console.error(error); showToast('담는 중 오류가 발생했어요: ' + error.message); return false; }
+  return true;
+}
+async function deleteWish(id){
+  const { error } = await sb.from('wishlist').delete().eq('id', id);
+  if(error){ console.error(error); showToast('삭제 중 오류가 발생했어요.'); return false; }
+  return true;
+}
+
+$('#wishSearch').addEventListener('input', ()=>{
+  clearTimeout(wishDebounce);
+  if(!$('#wishSearch').value.trim()){ $('#wishResults').innerHTML=''; return; }
+  wishDebounce = setTimeout(runWishSearch, 400);
+});
+$('#wishSearch').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ clearTimeout(wishDebounce); runWishSearch(); } });
+
+async function runWishSearch(){
+  const q = $('#wishSearch').value.trim();
+  const box = $('#wishResults');
+  if(!q){ box.innerHTML=''; return; }
+  box.innerHTML = '<p style="font-size:13px;color:var(--ink-soft);padding:6px;">검색 중...</p>';
+  try{
+    const res = await fetch('/api/search-book?q=' + encodeURIComponent(q));
+    const data = await res.json();
+    if($('#wishSearch').value.trim() !== q) return;
+    const items = data.items || [];
+    if(!items.length){ box.innerHTML = '<p style="font-size:13px;color:var(--ink-soft);padding:6px;">검색 결과가 없어요.</p>'; return; }
+    box.innerHTML = '';
+    items.forEach(it=>{
+      const div = document.createElement('div');
+      div.className = 'search-item';
+      div.innerHTML = `
+        ${it.thumbnail ? `<img src="${it.thumbnail}">` : `<div style="width:36px;height:52px;background:var(--paper-dark);border-radius:3px;flex-shrink:0;"></div>`}
+        <div class="meta"><b>${escapeHtml(it.title)}</b><span>${escapeHtml(it.author||'저자 미상')}</span></div>`;
+      div.addEventListener('click', ()=>{
+        wishPick = { title: it.title, author: it.author || '저자 미상', thumbnail: it.thumbnail || '' };
+        box.innerHTML = '';
+        $('#wishSearch').value = '';
+        renderWishPick();
+      });
+      box.appendChild(div);
+    });
+  }catch(e){
+    if($('#wishSearch').value.trim() !== q) return;
+    box.innerHTML = '<p style="font-size:13px;color:var(--danger);padding:6px;">검색 중 오류가 발생했어요.</p>';
+  }
+}
+
+function renderWishPick(){
+  const box = $('#wishPicked');
+  if(!wishPick){ box.innerHTML = ''; return; }
+  box.innerHTML = `
+    <div class="wish-pick">
+      ${wishPick.thumbnail ? `<img src="${wishPick.thumbnail}">` : `<div style="width:46px;height:66px;background:var(--paper-dark);border-radius:6px;"></div>`}
+      <div class="meta"><b>${escapeHtml(wishPick.title)}</b><span>${escapeHtml(wishPick.author)}</span></div>
+      <button class="btn-primary" id="wishAddBtn">담기</button>
+      <button class="btn-ghost" id="wishCancelBtn">취소</button>
+      <input type="text" id="wishMemo" maxlength="60" placeholder="한 줄 메모 (선택) 예: 표지만 3년째 감상 중">
+    </div>`;
+}
+
+function renderWishlist(){
+  const el = $('#wishList');
+  if(!el) return;
+  const myName = ($('#nameInput').value || '').trim();
+  if(!wishlist.length){
+    el.innerHTML = `<div class="panel empty"><b>아직 담긴 책이 없어요</b>위에서 책을 검색해 첫 책을 담아보세요.</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="wish-grid">${wishlist.map(w=>{
+    const isMine = myName && w.adder.trim()===myName;
+    return `
+    <div class="wish-card">
+      <div class="wish-cover">${w.thumbnail ? `<img src="${w.thumbnail}">` : `<div class="no-cover">${escapeHtml(w.title)}</div>`}</div>
+      <p class="wish-title">${escapeHtml(w.title)}</p>
+      <p class="wish-by"><b class="reviewer-link" data-reviewer="${escapeHtml(w.adder)}">${escapeHtml(w.adder)}</b>님이 담음</p>
+      ${w.memo ? `<p class="wish-memo">${escapeHtml(w.memo)}</p>` : ''}
+      <div class="wish-actions">
+        <button class="btn-ghost wish-read" data-id="${w.id}">읽었어요 ✓</button>
+        ${isMine ? `<button class="mini-delete" data-type="wish" data-label="삭제" data-id="${w.id}">삭제</button>` : ''}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+$('#nameInput').addEventListener('input', ()=>{ if($('#wishView').style.display!=='none') renderWishlist(); });
 
 // ---------- 탭 ----------
 $$('.tab').forEach(t=>{
@@ -662,6 +779,7 @@ $$('.tab').forEach(t=>{
     $('#shelfView').style.display = tab==='shelf' ? 'block':'none';
     $('#feedView').style.display = tab==='feed' ? 'block':'none';
     $('#myShelfView').style.display = tab==='myshelf' ? 'block':'none';
+    $('#wishView').style.display = tab==='wish' ? 'block':'none';
     if(tab==='myshelf') renderMyShelf();
   });
 });
@@ -1289,10 +1407,35 @@ document.body.addEventListener('click', async (e)=>{
     return;
   }
 
+  const wishAdd = e.target.closest('#wishAddBtn');
+  if(wishAdd){
+    const myName = ($('#nameInput').value || '').trim();
+    if(!myName){ showToast('위쪽 "내 이름"을 먼저 입력해주세요.'); return; }
+    if(!wishPick) return;
+    wishAdd.disabled = true;
+    const ok = await addWish({ title: wishPick.title, author: wishPick.author, thumbnail: wishPick.thumbnail, adder: myName, memo: ($('#wishMemo').value || '').trim() });
+    if(ok){ saveMyName(myName); showToast('책등만 읽은 책에 담았어요 📚'); wishPick = null; renderWishPick(); await loadWishlist(); }
+    else wishAdd.disabled = false;
+    return;
+  }
+  if(e.target.closest('#wishCancelBtn')){ wishPick = null; renderWishPick(); return; }
+
+  const wishRead = e.target.closest('.wish-read');
+  if(wishRead){
+    const w = wishlist.find(x=>x.id===Number(wishRead.dataset.id));
+    if(!w) return;
+    pendingWish = { id: w.id, title: w.title };
+    pickBook(w.title, w.author, w.thumbnail);
+    document.querySelector('.add-panel').scrollIntoView({ behavior:'smooth', block:'start' });
+    showToast('별점과 리뷰를 남기면 목록에서 빠져요 ✨');
+    return;
+  }
+
   const del = e.target.closest('.mini-delete');
   if(del){
     const isReply = del.dataset.type === 'reply';
     const isMeetup = del.dataset.type === 'meetup';
+    const isWish = del.dataset.type === 'wish';
     const defaultLabel = del.dataset.label || '삭제하기';
     if(!del.classList.contains('confirming')){
       del.classList.add('confirming');
@@ -1307,10 +1450,12 @@ document.body.addEventListener('click', async (e)=>{
     clearTimeout(del._resetTimer);
     del.disabled = true;
     del.textContent = '삭제 중...';
-    const ok = isReply ? await deleteReply(Number(del.dataset.id)) : isMeetup ? await deleteMeetupCandidate(Number(del.dataset.id)) : await deleteEntry(Number(del.dataset.id));
+    const ok = isWish ? await deleteWish(Number(del.dataset.id)) : isReply ? await deleteReply(Number(del.dataset.id)) : isMeetup ? await deleteMeetupCandidate(Number(del.dataset.id)) : await deleteEntry(Number(del.dataset.id));
     if(ok){
       showToast('삭제했어요.');
-      if(isMeetup){
+      if(isWish){
+        await loadWishlist();
+      }else if(isMeetup){
         await loadMeetup();
       }else{
         if(!isReply) closeModal();
@@ -1334,41 +1479,12 @@ document.body.addEventListener('keydown', (e)=>{
 
 $('#meetupBanner').addEventListener('click', ()=>{ $('#meetupCard').classList.toggle('open'); });
 
-// ---------- 독서 짤 (제목 배경) ----------
-let memes = [];
-let lastMemeIdx = -1;
-function showRandomMeme(){
-  if(!memes.length) return;
-  let i = Math.floor(Math.random()*memes.length);
-  if(memes.length > 1 && i === lastMemeIdx) i = (i + 1) % memes.length;
-  lastMemeIdx = i;
-  const m = memes[i];
-  const url = 'memes/' + encodeURIComponent(m.file);
-  $('#memeImg').src = url;
-  $('#heroBg').style.backgroundImage = `url("${url}")`;
-  $('#memeCaption').textContent = m.caption || '';
-  $('#hero').classList.toggle('pos-top', m.pos === 'top');
-}
-async function loadMemes(){
-  try{
-    const res = await fetch('memes/memes.json', { cache:'no-cache' });
-    if(!res.ok) return;
-    const list = await res.json();
-    memes = (Array.isArray(list) ? list : []).filter(m=>m && m.file);
-    if(!memes.length) return;
-    $('#memeImg').addEventListener('error', ()=>{ $('#hero').classList.remove('has-meme'); });
-    $('#hero').addEventListener('click', showRandomMeme);
-    showRandomMeme();
-    $('#hero').classList.add('has-meme');
-  }catch(e){ console.error(e); }
-}
-
 // ---------- 시작 ----------
 loadMyName();
 setDefaultDate();
 loadEntries();
 loadMeetup();
-loadMemes();
+loadWishlist();
 </script>
 
 </body>
