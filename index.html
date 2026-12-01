@@ -72,7 +72,6 @@
   .meetup-cal-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center;}
   .meetup-cal-weekday{font-size:11px; font-weight:800; color:var(--ink-soft); padding:4px 0;}
   .meetup-cal-cell{aspect-ratio:1.5; display:flex; align-items:center; justify-content:center; font-size:12.5px; border-radius:8px; color:var(--ink);}
-  .meetup-cal-cell.empty{visibility:hidden;}
   .meetup-cal-cell.today{border:1.5px solid var(--coral);}
   .meetup-cal-cell.candidate{background:#E1EFE5; color:var(--coral-dark); font-weight:800;}
   .meetup-cal-cell.confirmed{background:linear-gradient(135deg,var(--coral),var(--coral-dark)); color:#fff; font-weight:800;}
@@ -89,6 +88,8 @@
   .meetup-vote-btn.active{background:linear-gradient(135deg,var(--coral),var(--coral-dark)); color:#fff; border-color:transparent;}
   .meetup-voters{flex-basis:100%; display:flex; flex-wrap:wrap; gap:5px;}
   .meetup-voter{font-size:11.5px; font-weight:700; color:var(--coral-dark); background:#E1EFE5; padding:3px 10px; border-radius:999px;}
+  .meetup-month-block + .meetup-month-block{margin-top:22px; padding-top:18px; border-top:1.5px dashed var(--paper-dark);}
+  .meetup-month-title{font-size:14px; font-weight:900; color:var(--green); margin:14px 0 8px;}
   .meetup-confirm-btn{font-size:12px; padding:6px 12px;}
   .meetup-unconfirm{font-size:12px; padding:6px 12px;}
   .meetup-empty{color:var(--ink-soft); font-size:13px; text-align:center; padding:20px 0;}
@@ -809,38 +810,57 @@ function formatMeetupDate(dateStr){
   const days = ['일','월','화','수','목','금','토'];
   return `${d.getMonth()+1}월 ${d.getDate()}일 (${days[d.getDay()]})`;
 }
-function meetupCalendarHtml(now, candidates){
-  const year = now.getFullYear(), month = now.getMonth();
+function localDateStr(d = new Date()){
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function meetupCalendarHtml(year, month, todayStr, candidates){
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month+1, 0).getDate();
-  const todayStr = now.toISOString().slice(0,10);
   const byDate = new Map();
   candidates.forEach(c=>byDate.set(c.candidate_date, c));
 
   const cells = [];
-  for(let i=0;i<firstDay;i++) cells.push('<div class="meetup-cal-cell empty"></div>');
   for(let d=1; d<=daysInMonth; d++){
     const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const cand = byDate.get(dateStr);
     const cls = cand ? (cand.confirmed ? 'confirmed' : 'candidate') : '';
-    cells.push(`<div class="meetup-cal-cell ${cls} ${dateStr===todayStr?'today':''}">${d}</div>`);
+    const startAt = d===1 && firstDay ? ` style="grid-column-start:${firstDay+1}"` : '';
+    cells.push(`<div class="meetup-cal-cell ${cls} ${dateStr===todayStr?'today':''}"${startAt}>${d}</div>`);
   }
   const weekdays = ['일','월','화','수','목','금','토'].map(w=>`<div class="meetup-cal-weekday">${w}</div>`).join('');
   return `<div class="meetup-cal"><div class="meetup-cal-grid">${weekdays}${cells.join('')}</div></div>`;
 }
-function renderMeetupBanner(confirmed, candidates, now){
+// 투표 중/확정된 모임이 있는 달 목록. 오늘 이후 날짜가 있는 달을 모두 보여주고, 없으면 이번 달만 보여줘요.
+function meetupSections(now){
+  const todayStr = localDateStr(now);
+  const withVotes = p => ({ ...p, votes: meetupVotes.filter(v=>v.poll_id===p.id) });
+  const upcomingMonths = [...new Set(meetupPolls.filter(p=>p.candidate_date >= todayStr).map(p=>p.month))].sort();
+  const months = upcomingMonths.length ? upcomingMonths : [currentMonthStr(now)];
+  return months.map(month=>{
+    const candidates = meetupPolls
+      .filter(p=>p.month===month && (upcomingMonths.length ? p.candidate_date >= todayStr || p.confirmed : true))
+      .map(withVotes)
+      .sort((a,b)=> a.candidate_date.localeCompare(b.candidate_date));
+    return { month, candidates, confirmed: candidates.find(c=>c.confirmed) };
+  });
+}
+function renderMeetupBanner(sections, now){
   const b = $('#meetupBanner');
   if(!b) return;
-  const m = now.getMonth()+1;
   const chev = '<span class="meetup-chevron">▾</span>';
+  const first = sections[0];
+  const m = Number(first.month.slice(5));
+  const { confirmed, candidates } = first;
+  const more = sections.slice(1).filter(sec=>sec.candidates.length);
+  const moreTxt = more.length ? `<span class="meetup-banner-dday">${more.map(sec=>`${Number(sec.month.slice(5))}월 후보 ${sec.candidates.length}개`).join(' · ')}</span>` : '';
   b.classList.toggle('confirmed', !!confirmed);
   if(confirmed){
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const diff = Math.round((new Date(confirmed.candidate_date + 'T00:00:00') - today) / 86400000);
     const dday = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : '종료';
-    b.innerHTML = `<span>📌 ${m}월 모임</span><span class="meetup-banner-date">${formatMeetupDate(confirmed.candidate_date)}</span><span class="meetup-banner-dday">${dday}</span>${chev}`;
+    b.innerHTML = `<span>📌 ${m}월 모임</span><span class="meetup-banner-date">${formatMeetupDate(confirmed.candidate_date)}</span><span class="meetup-banner-dday">${dday}</span>${moreTxt}${chev}`;
   }else if(candidates.length){
-    b.innerHTML = `<span>🗳️ ${m}월 모임 날짜 투표 중 · 후보 ${candidates.length}개</span>${chev}`;
+    b.innerHTML = `<span>🗳️ ${m}월 모임 날짜 투표 중 · 후보 ${candidates.length}개</span>${moreTxt}${chev}`;
   }else{
     b.innerHTML = `<span>📅 이번 달 모임 날짜를 정해볼까요?</span>${chev}`;
   }
@@ -849,48 +869,51 @@ function renderMeetup(){
   const el = $('#meetupView');
   if(!el) return;
   const now = new Date();
-  const month = currentMonthStr(now);
+  const todayStr = localDateStr(now);
   const myName = ($('#nameInput').value || '').trim();
+  const sections = meetupSections(now);
+  renderMeetupBanner(sections, now);
 
-  const candidates = meetupPolls.filter(p=>p.month===month).map(p=>({
-    ...p,
-    votes: meetupVotes.filter(v=>v.poll_id===p.id)
-  })).sort((a,b)=> a.candidate_date.localeCompare(b.candidate_date));
-
-  const confirmed = candidates.find(c=>c.confirmed);
-  renderMeetupBanner(confirmed, candidates, now);
+  const sectionHtml = sections.map(({month, candidates, confirmed})=>{
+    const [yy, mm] = month.split('-').map(Number);
+    return `
+    <div class="meetup-month-block">
+      <p class="meetup-month-title">${mm}월 모임</p>
+      ${meetupCalendarHtml(yy, mm-1, todayStr, candidates)}
+      ${confirmed ? `
+        <div class="meetup-confirmed">
+          <span class="meetup-confirmed-label">✅ 확정된 날짜</span>
+          <span class="meetup-confirmed-date">${formatMeetupDate(confirmed.candidate_date)}</span>
+          <button class="btn-ghost meetup-unconfirm" data-id="${confirmed.id}">확정 취소</button>
+        </div>
+      ` : ''}
+      <div class="meetup-list">
+        ${candidates.length===0 ? `<p class="meetup-empty">아직 ${mm}월 후보가 없어요. 날짜를 제안해보세요!</p>` : candidates.map(c=>{
+          const iVoted = myName && c.votes.some(v=>v.voter.trim()===myName);
+          const isMine = myName && c.proposer.trim()===myName;
+          return `
+          <div class="meetup-row ${c.confirmed?'is-confirmed':''}">
+            <div class="meetup-row-date">
+              <b>${formatMeetupDate(c.candidate_date)}</b>
+              <span class="meetup-proposer">${escapeHtml(c.proposer)}님 제안</span>
+            </div>
+            <div class="meetup-row-actions">
+              <button class="meetup-vote-btn ${iVoted?'active':''}" data-id="${c.id}">👍 ${c.votes.length}</button>
+              ${!c.confirmed ? `<button class="btn-ghost meetup-confirm-btn" data-id="${c.id}" data-month="${month}">확정하기</button>` : ''}
+              ${isMine ? `<button class="mini-delete" data-type="meetup" data-label="삭제" data-id="${c.id}">삭제</button>` : ''}
+            </div>
+            ${c.votes.length ? `<div class="meetup-voters">${c.votes.map(v=>`<span class="meetup-voter">${escapeHtml(v.voter.trim())}</span>`).join('')}</div>` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
 
   el.innerHTML = `
-    <p class="hint">후보 날짜에 투표하고, 다 같이 갈 날짜를 확정해보세요.</p>
-    ${meetupCalendarHtml(now, candidates)}
-    ${confirmed ? `
-      <div class="meetup-confirmed">
-        <span class="meetup-confirmed-label">✅ 확정된 날짜</span>
-        <span class="meetup-confirmed-date">${formatMeetupDate(confirmed.candidate_date)}</span>
-        <button class="btn-ghost meetup-unconfirm" data-id="${confirmed.id}">확정 취소</button>
-      </div>
-    ` : ''}
-    <div class="meetup-list">
-      ${candidates.length===0 ? `<p class="meetup-empty">아직 이번 달 후보가 없어요. 날짜를 제안해보세요!</p>` : candidates.map(c=>{
-        const iVoted = myName && c.votes.some(v=>v.voter.trim()===myName);
-        const isMine = myName && c.proposer.trim()===myName;
-        return `
-        <div class="meetup-row ${c.confirmed?'is-confirmed':''}">
-          <div class="meetup-row-date">
-            <b>${formatMeetupDate(c.candidate_date)}</b>
-            <span class="meetup-proposer">${escapeHtml(c.proposer)}님 제안</span>
-          </div>
-          <div class="meetup-row-actions">
-            <button class="meetup-vote-btn ${iVoted?'active':''}" data-id="${c.id}">👍 ${c.votes.length}</button>
-            ${!c.confirmed ? `<button class="btn-ghost meetup-confirm-btn" data-id="${c.id}" data-month="${month}">확정하기</button>` : ''}
-            ${isMine ? `<button class="mini-delete" data-type="meetup" data-label="삭제" data-id="${c.id}">삭제</button>` : ''}
-          </div>
-          ${c.votes.length ? `<div class="meetup-voters">${c.votes.map(v=>`<span class="meetup-voter">${escapeHtml(v.voter.trim())}</span>`).join('')}</div>` : ''}
-        </div>`;
-      }).join('')}
-    </div>
+    <p class="hint">후보 날짜에 투표하고, 다 같이 갈 날짜를 확정해보세요. 다음 달 날짜도 바로 제안할 수 있어요.</p>
+    ${sectionHtml}
     <div class="meetup-add">
-      <input type="date" id="meetupDateInput" min="${now.toISOString().slice(0,10)}">
+      <input type="date" id="meetupDateInput" min="${todayStr}">
       <button class="btn-primary" id="meetupAddBtn">후보 추가</button>
     </div>
   `;
