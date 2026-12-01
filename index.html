@@ -84,6 +84,8 @@
   .meetup-legend{display:flex; align-items:center; gap:5px; flex-wrap:wrap; font-size:11px; color:var(--ink-soft); margin:-6px 0 14px;}
   .meetup-legend i{display:inline-block; width:18px; height:10px; border-radius:3px;}
   .meetup-legend-mine{flex-basis:100%; margin-top:2px; color:var(--coral-dark); font-weight:700;}
+  .meetup-results-toggle{width:100%; margin-top:2px; font-size:13px; padding:10px 14px;}
+  .meetup-results-more{width:100%; margin-top:10px; font-size:12.5px; padding:8px 14px;}
   .meetup-rank{display:inline-block; min-width:30px; text-align:center; background:var(--green); color:#fff; font-size:11px; font-weight:800; padding:2px 7px; border-radius:999px; margin-right:8px;}
   .meetup-count{font-size:12px; color:var(--ink-soft); margin-left:8px;}
   .meetup-cal-cell.confirmed{background:linear-gradient(135deg,var(--coral),var(--coral-dark)); color:#fff; font-weight:800;}
@@ -396,6 +398,8 @@ let openReplyBoxes = new Set();
 let meetupPolls = [];
 let meetupVotes = [];
 let meetupViewMonth = null;
+let meetupShowResults = false;
+let meetupShowAll = false;
 let meetupPending = 0;
 let meetupQueue = Promise.resolve();
 const REACTIONS = [
@@ -861,16 +865,20 @@ function meetupDateStats(){
     .map(p=>({ ...p, votes: meetupVotes.filter(v=>v.poll_id===p.id) }))
     .filter(p=>p.votes.length>0 || p.confirmed);
 }
-function meetupHeat(count, max){
+// 클럽 전체 인원(기록을 남긴 사람 수) 대비 비율로 칠해요. 1명만 눌렀으면 연하게 보여요.
+function meetupClubSize(){
+  return new Set(entries.map(e=>(e.reviewer||'').trim()).filter(Boolean)).size;
+}
+function meetupHeat(count, total){
   if(!count) return '';
-  const a = 0.2 + 0.8 * (count / Math.max(1, max));
+  const a = 0.18 + 0.82 * Math.min(1, count / Math.max(2, total));
   return `background:rgba(31,111,76,${a.toFixed(2)}); color:${a>0.5?'#fff':'#14452F'};`;
 }
 function meetupCalendarHtml(year, month, todayStr, stats, myName){
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month+1, 0).getDate();
   const byDate = new Map(stats.map(c=>[c.candidate_date, c]));
-  const max = Math.max(1, ...stats.map(c=>c.votes.length));
+  const total = Math.max(meetupClubSize(), ...stats.map(c=>c.votes.length));
   const cells = [];
   for(let d=1; d<=daysInMonth; d++){
     const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
@@ -879,7 +887,7 @@ function meetupCalendarHtml(year, month, todayStr, stats, myName){
     const past = dateStr < todayStr;
     const mine = !!(myName && c && c.votes.some(v=>v.voter.trim()===myName));
     const cls = ['meetup-cal-cell', past?'past':'', c&&c.confirmed?'confirmed':'', mine?'mine':'', dateStr===todayStr?'today':''].filter(Boolean).join(' ');
-    const style = [ (c&&c.confirmed) ? '' : meetupHeat(n, max), (d===1 && firstDay) ? `grid-column-start:${firstDay+1};` : '' ].join('');
+    const style = [ (c&&c.confirmed) ? '' : meetupHeat(n, total), (d===1 && firstDay) ? `grid-column-start:${firstDay+1};` : '' ].join('');
     cells.push(`<div class="${cls}" ${past?'':`data-date="${dateStr}"`} style="${style}">${d}${n?`<span class="cal-n">${n}</span>`:''}</div>`);
   }
   const weekdays = ['일','월','화','수','목','금','토'].map(w=>`<div class="meetup-cal-weekday">${w}</div>`).join('');
@@ -945,7 +953,7 @@ function renderMeetup(){
   const ranked = stats.slice().sort((a,b)=> b.votes.length - a.votes.length || a.candidate_date.localeCompare(b.candidate_date));
   const confirmed = ranked.find(c=>c.confirmed);
 
-  const rows = ranked.map(c=>{
+  const shownRows = ranked.slice(0, meetupShowAll ? ranked.length : 5).map(c=>{
     const rank = 1 + ranked.filter(o=>o.votes.length > c.votes.length).length;
     const canConfirm = !c.confirmed && typeof c.id === 'number';
     return `
@@ -978,10 +986,14 @@ function renderMeetup(){
         <button class="btn-ghost meetup-unconfirm" data-id="${confirmed.id}">확정 취소</button>
       </div>
     ` : ''}
-    <p class="meetup-month-title">가장 많이 모이는 날짜 순</p>
-    <div class="meetup-list">
-      ${ranked.length===0 ? `<p class="meetup-empty">아직 표시된 날짜가 없어요. 위 달력에서 가능한 날짜를 눌러보세요!</p>` : rows}
-    </div>
+    ${ranked.length===0 ? `<p class="meetup-empty">아직 표시된 날짜가 없어요. 위 달력에서 가능한 날짜를 눌러보세요!</p>` : `
+      <button type="button" class="btn-ghost meetup-results-toggle">${meetupShowResults ? '결과 접기 ▴' : `📊 결과 보기 (1위 ${formatMeetupDate(ranked[0].candidate_date)} · ${ranked[0].votes.length}명) ▾`}</button>
+      ${meetupShowResults ? `
+        <p class="meetup-month-title">가장 많이 모이는 날짜 순</p>
+        <div class="meetup-list">${shownRows}</div>
+        ${ranked.length>5 && !meetupShowAll ? `<button type="button" class="btn-ghost meetup-results-more">나머지 ${ranked.length-5}개 날짜 더 보기</button>` : ''}
+      ` : ''}
+    `}
   `;
 }
 
@@ -1470,6 +1482,9 @@ document.body.addEventListener('click', async (e)=>{
 
   const calCell = e.target.closest('.meetup-cal-cell[data-date]');
   if(calCell){ tapMeetupDate(calCell.dataset.date); return; }
+
+  if(e.target.closest('.meetup-results-toggle')){ meetupShowResults = !meetupShowResults; if(!meetupShowResults) meetupShowAll = false; renderMeetup(); return; }
+  if(e.target.closest('.meetup-results-more')){ meetupShowAll = true; renderMeetup(); return; }
 
   const navBtn = e.target.closest('.meetup-nav');
   if(navBtn){
